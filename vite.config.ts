@@ -43,7 +43,8 @@ export default defineConfig(() => {
     type: 'image/png',
     purpose: 'maskable',
   },
-],        },
+],      
+        },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,woff,woff2}'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
