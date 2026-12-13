@@ -7,6 +7,7 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
+    base: '/IGREJA/',
     plugins: [
       react(),
       tailwindcss(),
@@ -14,30 +15,30 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
-          id: '/',
+          id: '/IGREJA/',
           name: 'Igreja Conectada',
           short_name: 'IgrejaApp',
           description: 'Aplicativo completo da igreja com rádio ao vivo, agenda, palavra pastoral, pedidos de oração e carteirinha digital.',
           theme_color: '#1E3A5F',
           background_color: '#FAF9F6',
           display: 'standalone',
-          start_url: '/',
-          scope: '/',
+          start_url: '/IGREJA/',
+          scope: '/IGREJA/',
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: '/IGREJA/pwa-192x192.png'
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: '/IGREJA/pwa-512x512.png'
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: '/IGREJA/pwa-maskable-512x512.png'
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
