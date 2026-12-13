@@ -24,27 +24,26 @@ export default defineConfig(() => {
           display: 'standalone',
           start_url: '/IGREJA/',
           scope: '/IGREJA/',
-          icons: [
-            {
-              src: '/IGREJA/pwa-192x192.png'
-              sizes: '192x192',
-              type: 'image/png',
-              purpose: 'any',
-            },
-            {
-              src: '/IGREJA/pwa-512x512.png'
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'any',
-            },
-            {
-              src: '/IGREJA/pwa-maskable-512x512.png'
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'maskable',
-            },
-          ],
-        },
+         icons: [
+  {
+    src: '/IGREJA/pwa-192x192.png',
+    sizes: '192x192',
+    type: 'image/png',
+    purpose: 'any',
+  },
+  {
+    src: '/IGREJA/pwa-512x512.png',
+    sizes: '512x512',
+    type: 'image/png',
+    purpose: 'any',
+  },
+  {
+    src: '/IGREJA/pwa-maskable-512x512.png',
+    sizes: '512x512',
+    type: 'image/png',
+    purpose: 'maskable',
+  },
+],        },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,woff,woff2}'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
