@@ -140,3 +140,89 @@ input:focus, textarea:focus, select:focus {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Sined 3D / Igreja — Premium navy-blue refresh */
+:root {
+  --church-ink: #0b1830;
+  --church-green: #1e56a8;
+  --church-green-dark: #12366f;
+  --church-cream: #f3f6fb;
+  --church-line: #dbe5f3;
+}
+html, body { background: #f3f6fb !important; color: #0b1830; }
+body {
+  background:
+    radial-gradient(ellipse at 10% -5%, rgba(77,132,211,.20), transparent 34rem),
+    radial-gradient(ellipse at 92% 18%, rgba(20,59,119,.08), transparent 28rem),
+    #f3f6fb !important;
+}
+header.sticky {
+  background: linear-gradient(115deg, #0b1830 0%, #12366f 72%, #1e56a8 100%) !important;
+  border-bottom: 1px solid rgba(255,255,255,.12) !important;
+  box-shadow: 0 12px 34px rgba(7,22,48,.22) !important;
+  color: #fff !important;
+}
+header.sticky button:first-child { color: #fff !important; font-weight: 800 !important; }
+header.sticky nav { color: rgba(255,255,255,.78) !important; }
+header.sticky nav button { color: rgba(255,255,255,.78) !important; }
+header.sticky nav button:hover,
+header.sticky nav button.text-slate-900 { color: #fff !important; }
+header.sticky nav button.text-slate-900 { text-decoration-color: #8fc2ff !important; }
+header.sticky button[style*="background-color"] {
+  background: #fff !important; color: #12366f !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,.18) !important; font-weight: 800 !important;
+}
+main { padding-top: 2rem !important; padding-bottom: 3rem !important; }
+main > div > section:first-child {
+  border: 1px solid rgba(193,211,237,.85) !important;
+  border-radius: 1.8rem !important;
+  overflow: hidden !important;
+  box-shadow: 0 24px 70px rgba(11,35,75,.14) !important;
+  background: #0d2145 !important;
+}
+main > div > section:first-child > div > div:first-child {
+  background: linear-gradient(145deg,#0b1830 0%,#12366f 58%,#1e56a8 100%) !important;
+  color: #fff !important;
+}
+main > div > section:first-child h1 { color: #fff !important; letter-spacing: -.045em !important; }
+main > div > section:first-child p,
+main > div > section:first-child span { color: rgba(239,246,255,.82) !important; }
+main > div > section:first-child button {
+  border-radius: .9rem !important; font-weight: 750 !important;
+  box-shadow: 0 9px 24px rgba(0,0,0,.16) !important;
+}
+main > div > section:first-child button[style*="background-color"] {
+  background: #fff !important; color: #12366f !important;
+}
+main > div > section:first-child button:not([style*="background-color"]) {
+  background: rgba(255,255,255,.10) !important;
+  color: #fff !important; border: 1px solid rgba(255,255,255,.28) !important;
+}
+main > div > section:first-child > div > div:last-child img { filter: saturate(1.08); }
+main > div > section:nth-child(2) > *,
+main > div > section:nth-child(3) > *,
+main > div > section:nth-child(4) > * {
+  border: 1px solid #dce6f4 !important;
+  border-radius: 1.35rem !important;
+  box-shadow: 0 12px 32px rgba(15,42,82,.07) !important;
+  transition: transform .2s ease, box-shadow .2s ease !important;
+}
+main > div > section:nth-child(2) > *:hover,
+main > div > section:nth-child(3) > *:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 18px 40px rgba(15,42,82,.12) !important;
+}
+main section h2 { color: #102b56 !important; }
+main button[class*="text-white"] { box-shadow: 0 8px 22px rgba(30,86,168,.25) !important; }
+footer { background: #0b1830 !important; color: #dbeafe !important; border-color: #203b65 !important; }
+footer span, footer button { color: #dbeafe !important; }
+nav[aria-label="Navegação principal"] {
+  background: rgba(11,24,48,.96) !important;
+  border-color: #203b65 !important;
+}
+@media (max-width: 767px) {
+  header.sticky > div { min-height: 62px !important; }
+  main > div > section:first-child { border-radius: 1.25rem !important; }
+  main > div > section:first-child h1 { font-size: clamp(2rem,9vw,3rem) !important; }
+}
