@@ -63,7 +63,7 @@ export const AgendaView: React.FC = () => {
   }, [events, selectedCategory, search]);
 
   return (
-    <div className="space-y-10">
+    <div className="church-page space-y-10">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
           <p className="text-xs font-medium text-slate-500">Programação Oficial</p>

@@ -8,11 +8,13 @@ import {
   Play,
   QrCode,
   Radio,
+  Tv,
 } from 'lucide-react';
 import { ChurchProvider, useChurch } from './context/ChurchContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { type AppTab, HomeView } from './components/HomeView';
 import { RadioPlayerView } from './components/RadioPlayerView';
+import { TVView } from './components/TVView';
 import { AgendaView } from './components/AgendaView';
 import { DevotionalsView } from './components/DevotionalsView';
 import { PrayerView } from './components/PrayerView';
@@ -92,6 +94,14 @@ const AppShell: React.FC = () => {
               Rádio & Ao Vivo
             </button>
             <button
+              onClick={() => handleTabChange('tv')}
+              className={`hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 ${
+                activeTab === 'tv' ? 'text-slate-900 underline underline-offset-8 decoration-2' : ''
+              }`}
+            >
+              TV da Igreja
+            </button>
+            <button
               onClick={() => handleTabChange('agenda')}
               className={`hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 ${
                 activeTab === 'agenda' ? 'text-slate-900 underline underline-offset-8 decoration-2' : ''
@@ -154,6 +164,7 @@ const AppShell: React.FC = () => {
         {activeTab === 'radio' && (
           <RadioPlayerView onGoToAdminRadio={() => openAdminAt('radio')} />
         )}
+        {activeTab === 'tv' && <TVView />}
         {activeTab === 'agenda' && <AgendaView />}
         {activeTab === 'word' && <DevotionalsView />}
         {activeTab === 'prayer' && <PrayerView />}
@@ -236,10 +247,11 @@ const AppShell: React.FC = () => {
         aria-label="Navegação principal"
         className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-safe"
       >
-        <div className="grid grid-cols-5 items-center h-[60px]">
+        <div className="grid grid-cols-6 items-center h-[60px]">
           {[
             { id: 'home' as const, label: 'Início', icon: Home },
             { id: 'radio' as const, label: 'Rádio', icon: Radio },
+            { id: 'tv' as const, label: 'TV', icon: Tv },
             { id: 'agenda' as const, label: 'Agenda', icon: Calendar },
             { id: 'word' as const, label: 'Palavra', icon: BookOpen },
             { id: 'member' as const, label: 'Membro', icon: QrCode },

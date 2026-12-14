@@ -9,13 +9,14 @@ import {
   Play,
   QrCode,
   Radio,
+  Tv,
   Sparkles,
 } from 'lucide-react';
 import { useChurch } from '../context/ChurchContext';
 import { HERO_FALLBACK_IMAGE } from '../types/church';
 import { PWAInstallButton } from './PWAInstallBanner';
 
-export type AppTab = 'home' | 'radio' | 'agenda' | 'word' | 'prayer' | 'member' | 'admin';
+export type AppTab = 'home' | 'radio' | 'tv' | 'agenda' | 'word' | 'prayer' | 'member' | 'admin';
 
 interface HomeViewProps {
   onNavigate: (tab: AppTab) => void;
@@ -78,6 +79,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
               >
                 <Radio className="w-4 h-4" />
                 <span>Ouvir Rádio & Ao Vivo</span>
+              </button>
+
+              <button
+                onClick={() => onNavigate('tv')}
+                className="px-5 py-3 rounded-xl border border-blue-200 bg-blue-50 text-blue-900 text-sm font-semibold inline-flex items-center gap-2 hover:bg-blue-100 transition-colors min-h-[44px] whitespace-nowrap shrink-0"
+              >
+                <Tv className="w-4 h-4" />
+                <span>TV da Igreja</span>
               </button>
 
               <button

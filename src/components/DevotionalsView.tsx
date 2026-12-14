@@ -26,7 +26,7 @@ export const DevotionalsView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="church-page space-y-8">
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">Alimento Diário</p>
         <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 mt-1">

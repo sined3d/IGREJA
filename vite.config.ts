@@ -16,9 +16,9 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/IGREJA/',
-          name: 'Igreja Conectada',
-          short_name: 'IgrejaApp',
-          description: 'Aplicativo completo da igreja com rádio ao vivo, agenda, palavra pastoral, pedidos de oração e carteirinha digital.',
+          name: 'Templo Evangélico O Espírito Santo Cura',
+          short_name: 'Templo Espírito Santo',
+          description: 'Aplicativo oficial do Templo Evangélico O Espírito Santo Cura.',
           theme_color: '#1E3A5F',
           background_color: '#FAF9F6',
           display: 'standalone',

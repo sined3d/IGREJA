@@ -32,10 +32,10 @@ export const PWAInstallButton: React.FC<{ variant?: 'compact' | 'card' }> = ({ v
       {variant === 'compact' ? (
         <button
           onClick={handleAction}
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+          className="install-compact inline-flex items-center gap-2 px-4 py-2.5 text-xs font-extrabold rounded-xl border border-blue-200 bg-white text-blue-950 hover:bg-blue-50 transition-colors whitespace-nowrap shrink-0 min-h-[42px] shadow-sm"
         >
           <Download className="w-4 h-4" />
-          <span>{isInstallable ? 'Instalar App' : 'Instalar (Android / iOS / PC)'}</span>
+          <span>{isInstallable ? 'Instalar aplicativo' : 'Como instalar o aplicativo'}</span>
         </button>
       ) : (
         <button

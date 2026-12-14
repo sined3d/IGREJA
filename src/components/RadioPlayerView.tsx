@@ -61,7 +61,7 @@ export const RadioPlayerView: React.FC<RadioPlayerViewProps> = ({ onGoToAdminRad
   const embedUrl = hasVideo ? getYoutubeEmbedUrl(config.liveVideoUrl) : null;
 
   return (
-    <div className="space-y-8">
+    <div className="church-page space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
           <p className="text-xs font-medium text-slate-500">

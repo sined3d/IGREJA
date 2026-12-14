@@ -242,3 +242,62 @@ main > div > section:first-child button[style*="background-color"] svg {
 main > div > section:first-child button[style*="background-color"] {
   text-shadow: none !important;
 }
+
+/* Identidade visual compartilhada das páginas internas */
+.church-page { color: #102443; }
+.church-page > div:first-child:not(.grid) {
+  border-color: #d5e2f3 !important;
+}
+.church-page h1 {
+  color: #102b56 !important;
+  letter-spacing: -.035em;
+  font-weight: 700 !important;
+}
+.church-page h2, .church-page h3 { color: #12366f; }
+.church-page p.text-xs.font-medium.text-slate-500,
+.church-page > div:first-child p {
+  color: #42648f !important;
+  font-weight: 750 !important;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.church-page section,
+.church-page article,
+.church-page .bg-white.border,
+.church-page button.border-slate-200 {
+  border-color: #d9e5f4 !important;
+  box-shadow: 0 10px 28px rgba(12, 42, 85, .065);
+}
+.church-page section.rounded-2xl,
+.church-page article.rounded-2xl { border-radius: 1.35rem !important; }
+.church-page input, .church-page textarea, .church-page select {
+  border-color: #cbd9ec !important;
+  background-color: #fff !important;
+  color: #142b4b !important;
+}
+.church-page input:focus, .church-page textarea:focus, .church-page select:focus {
+  outline: 3px solid rgba(30, 86, 168, .16) !important;
+  border-color: #3976c5 !important;
+}
+.church-page button[class*="text-white"] {
+  font-weight: 750 !important;
+  box-shadow: 0 7px 18px rgba(30, 86, 168, .18);
+}
+.church-page .bg-slate-50 { background-color: #f1f6fd !important; }
+.church-page .border-b { border-color: #d5e2f3 !important; }
+.church-admin > div:first-child { padding-bottom: 1.25rem; }
+.church-admin nav button, .church-admin [role="tab"] { border-radius: .8rem; }
+footer .install-compact {
+  background: #fff !important;
+  color: #12366f !important;
+  border: 2px solid #8bb8f0 !important;
+  font-weight: 850 !important;
+  text-shadow: none !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.22) !important;
+}
+footer .install-compact span, footer .install-compact svg {
+  color: #12366f !important;
+  stroke: #12366f !important;
+  opacity: 1 !important;
+}
+footer .install-compact:hover { background: #eaf3ff !important; }
