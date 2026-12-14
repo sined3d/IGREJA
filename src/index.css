@@ -226,3 +226,19 @@ nav[aria-label="Navegação principal"] {
   main > div > section:first-child { border-radius: 1.25rem !important; }
   main > div > section:first-child h1 { font-size: clamp(2rem,9vw,3rem) !important; }
 }
+
+
+/* Contrast and radio-cover fixes */
+main > div > section:first-child button[style*="background-color"] {
+  background: #ffffff !important;
+  color: #12366f !important;
+}
+main > div > section:first-child button[style*="background-color"] span,
+main > div > section:first-child button[style*="background-color"] svg {
+  color: #12366f !important;
+  stroke: #12366f !important;
+  opacity: 1 !important;
+}
+main > div > section:first-child button[style*="background-color"] {
+  text-shadow: none !important;
+}

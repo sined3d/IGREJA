@@ -216,8 +216,11 @@ export interface AdminUser {
   createdAt?: unknown;
 }
 
-export const HERO_FALLBACK_IMAGE = '/src/assets/images/church_hero_sanctuary_1797196481336.jpg';
-export const RADIO_COVER_IMAGE = '/src/assets/images/church_radio_cover_1797196482370.jpg';
+import heroFallbackAsset from '../assets/images/church_hero_sanctuary_1797196481336.jpg';
+import radioCoverAsset from '../assets/images/church_radio_cover_1797196482370.jpg';
+
+export const HERO_FALLBACK_IMAGE = heroFallbackAsset;
+export const RADIO_COVER_IMAGE = radioCoverAsset;
 export const DEVOTIONAL_COVER_IMAGE = '/src/assets/images/church_devotional_bible_1797196482261.jpg';
 
 export const DEFAULT_CHURCH_CONFIG: ChurchConfig = {
