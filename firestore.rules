@@ -1,0 +1,368 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Security Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isSignedInVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isMasterAdmin() {
+      return isSignedInVerified() && request.auth.token.email == 'ricardosantosmid4@gmail.com';
+    }
+
+    function isAdmin() {
+      return isMasterAdmin() || (isSignedInVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidChurchConfig(data) {
+      return data.keys().hasAll([
+        'churchName', 'tagline', 'pastorName', 'welcomeMessage',
+        'heroImageUrl', 'logoUrl', 'themeColor', 'verseText', 'verseReference',
+        'radioStreamUrl', 'radioName', 'radioTagline', 'radioLive',
+        'liveVideoUrl', 'pixKey', 'pixBeneficiary', 'bankInfo',
+        'address', 'whatsapp', 'instagram', 'youtube', 'serviceScheduleText', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'churchName', 'tagline', 'pastorName', 'welcomeMessage',
+        'heroImageUrl', 'logoUrl', 'themeColor', 'verseText', 'verseReference',
+        'radioStreamUrl', 'radioName', 'radioTagline', 'radioLive',
+        'liveVideoUrl', 'pixKey', 'pixBeneficiary', 'bankInfo',
+        'address', 'whatsapp', 'instagram', 'youtube', 'serviceScheduleText', 'updatedAt'
+      ]) &&
+      data.churchName is string && data.churchName.size() >= 1 && data.churchName.size() <= 120 &&
+      data.tagline is string && data.tagline.size() <= 200 &&
+      data.pastorName is string && data.pastorName.size() <= 120 &&
+      data.welcomeMessage is string && data.welcomeMessage.size() <= 2000 &&
+      data.heroImageUrl is string && data.heroImageUrl.size() <= 600 &&
+      data.logoUrl is string && data.logoUrl.size() <= 600 &&
+      data.themeColor in ['navy', 'olive', 'wine', 'gold', 'slate'] &&
+      data.verseText is string && data.verseText.size() <= 600 &&
+      data.verseReference is string && data.verseReference.size() <= 120 &&
+      data.radioStreamUrl is string && data.radioStreamUrl.size() <= 600 &&
+      data.radioName is string && data.radioName.size() <= 120 &&
+      data.radioTagline is string && data.radioTagline.size() <= 200 &&
+      data.radioLive is bool &&
+      data.liveVideoUrl is string && data.liveVideoUrl.size() <= 600 &&
+      data.pixKey is string && data.pixKey.size() <= 200 &&
+      data.pixBeneficiary is string && data.pixBeneficiary.size() <= 150 &&
+      data.bankInfo is string && data.bankInfo.size() <= 500 &&
+      data.address is string && data.address.size() <= 250 &&
+      data.whatsapp is string && data.whatsapp.size() <= 40 &&
+      data.instagram is string && data.instagram.size() <= 120 &&
+      data.youtube is string && data.youtube.size() <= 120 &&
+      data.serviceScheduleText is string && data.serviceScheduleText.size() <= 600 &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidChurchEvent(data) {
+      return data.keys().hasAll([
+        'title', 'category', 'dateLabel', 'timeLabel', 'location',
+        'description', 'featured', 'published', 'sortOrder', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'title', 'category', 'dateLabel', 'timeLabel', 'location',
+        'description', 'featured', 'published', 'sortOrder', 'createdAt', 'updatedAt'
+      ]) &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+      data.category in ['Culto', 'Conferência', 'Célula', 'Jovens', 'Ação Social', 'Ensino'] &&
+      data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 60 &&
+      data.timeLabel is string && data.timeLabel.size() >= 1 && data.timeLabel.size() <= 40 &&
+      data.location is string && data.location.size() >= 1 && data.location.size() <= 160 &&
+      data.description is string && data.description.size() <= 1000 &&
+      data.featured is bool &&
+      data.published is bool &&
+      (data.sortOrder is int || data.sortOrder is float) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidDevotional(data) {
+      return data.keys().hasAll([
+        'title', 'author', 'scripture', 'content', 'videoUrl',
+        'dateLabel', 'published', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'title', 'author', 'scripture', 'content', 'videoUrl',
+        'dateLabel', 'published', 'createdAt', 'updatedAt'
+      ]) &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+      data.author is string && data.author.size() >= 1 && data.author.size() <= 100 &&
+      data.scripture is string && data.scripture.size() >= 1 && data.scripture.size() <= 120 &&
+      data.content is string && data.content.size() >= 1 && data.content.size() <= 4000 &&
+      data.videoUrl is string && data.videoUrl.size() <= 600 &&
+      data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 40 &&
+      data.published is bool &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidCampus(data) {
+      return data.keys().hasAll([
+        'name', 'leader', 'address', 'schedule', 'whatsapp',
+        'active', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'name', 'leader', 'address', 'schedule', 'whatsapp',
+        'active', 'createdAt', 'updatedAt'
+      ]) &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+      data.leader is string && data.leader.size() >= 1 && data.leader.size() <= 100 &&
+      data.address is string && data.address.size() >= 1 && data.address.size() <= 220 &&
+      data.schedule is string && data.schedule.size() >= 1 && data.schedule.size() <= 160 &&
+      data.whatsapp is string && data.whatsapp.size() <= 40 &&
+      data.active is bool &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidPrayerRequest(data) {
+      return data.keys().hasAll([
+        'userId', 'authorName', 'requestText', 'isPrivate',
+        'status', 'pastoralNote', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'userId', 'authorName', 'requestText', 'isPrivate',
+        'status', 'pastoralNote', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.userId) &&
+      data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 100 &&
+      data.requestText is string && data.requestText.size() >= 1 && data.requestText.size() <= 1000 &&
+      data.isPrivate is bool &&
+      data.status in ['pending', 'prayed', 'archived'] &&
+      data.pastoralNote is string && data.pastoralNote.size() <= 500 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidMemberProfile(data) {
+      return data.keys().hasAll([
+        'uid', 'fullName', 'email', 'phone', 'birthDate', 'baptismDate',
+        'address', 'campusName', 'ministry', 'memberRole',
+        'credentialStatus', 'credentialCode', 'photoUrl', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid', 'fullName', 'email', 'phone', 'birthDate', 'baptismDate',
+        'address', 'campusName', 'ministry', 'memberRole',
+        'credentialStatus', 'credentialCode', 'photoUrl', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.uid) &&
+      data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120 &&
+      data.email is string && data.email.size() <= 160 &&
+      data.phone is string && data.phone.size() <= 40 &&
+      data.birthDate is string && data.birthDate.size() <= 20 &&
+      data.baptismDate is string && data.baptismDate.size() <= 20 &&
+      data.address is string && data.address.size() <= 250 &&
+      data.campusName is string && data.campusName.size() <= 120 &&
+      data.ministry is string && data.ministry.size() <= 100 &&
+      data.memberRole in ['Membro', 'Diácono', 'Presbítero', 'Evangelista', 'Pastor', 'Líder'] &&
+      data.credentialStatus in ['pending', 'active', 'inactive'] &&
+      data.credentialCode is string && data.credentialCode.size() >= 4 && data.credentialCode.size() <= 40 &&
+      data.photoUrl is string && data.photoUrl.size() <= 600 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'roleLabel', 'createdAt']) &&
+      data.keys().hasOnly(['uid', 'email', 'displayName', 'roleLabel', 'createdAt']) &&
+      isValidId(data.uid) &&
+      data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+      data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+      data.roleLabel is string && data.roleLabel.size() <= 60 &&
+      data.createdAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /church_config/{configId} {
+      allow get: if isValidId(configId);
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() &&
+        isValidId(configId) &&
+        isValidChurchConfig(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /events/{eventId} {
+      allow get: if isValidId(eventId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(eventId) &&
+        isValidChurchEvent(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(eventId) &&
+        isValidChurchEvent(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'dateLabel', 'timeLabel', 'location',
+          'description', 'featured', 'published', 'sortOrder', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(eventId);
+    }
+
+    match /devotionals/{devotionalId} {
+      allow get: if isValidId(devotionalId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(devotionalId) &&
+        isValidDevotional(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(devotionalId) &&
+        isValidDevotional(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'author', 'scripture', 'content', 'videoUrl',
+          'dateLabel', 'published', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(devotionalId);
+    }
+
+    match /campuses/{campusId} {
+      allow get: if isValidId(campusId) && (existing().active == true || isAdmin());
+      allow list: if existing().active == true || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(campusId) &&
+        isValidCampus(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(campusId) &&
+        isValidCampus(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'leader', 'address', 'schedule', 'whatsapp', 'active', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(campusId);
+    }
+
+    match /prayer_requests/{requestId} {
+      allow get: if isValidId(requestId) && (
+        existing().isPrivate == false ||
+        (isSignedIn() && existing().userId == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if existing().isPrivate == false ||
+        (isSignedIn() && existing().userId == request.auth.uid) ||
+        isAdmin();
+      allow create: if isSignedInVerified() &&
+        isValidId(requestId) &&
+        isValidPrayerRequest(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().pastoralNote == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isSignedInVerified() &&
+        isValidId(requestId) &&
+        isValidPrayerRequest(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'pastoralNote', 'updatedAt'])) ||
+          (
+            existing().userId == request.auth.uid &&
+            existing().status == 'pending' &&
+            incoming().status == 'pending' &&
+            incoming().pastoralNote == existing().pastoralNote &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['requestText', 'isPrivate', 'authorName', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(requestId) && (
+        isAdmin() ||
+        (isSignedInVerified() && existing().userId == request.auth.uid)
+      );
+    }
+
+    match /members/{memberId} {
+      allow get: if isValidId(memberId) && (isOwner(memberId) || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && existing().uid == request.auth.uid);
+      allow create: if isSignedInVerified() &&
+        isValidId(memberId) &&
+        isOwner(memberId) &&
+        isValidMemberProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().credentialStatus == 'pending' &&
+        incoming().memberRole == 'Membro' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isSignedInVerified() &&
+        isValidId(memberId) &&
+        isValidMemberProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName', 'email', 'phone', 'birthDate', 'baptismDate',
+              'address', 'campusName', 'ministry', 'memberRole',
+              'credentialStatus', 'credentialCode', 'photoUrl', 'updatedAt'
+            ])
+          ) ||
+          (
+            isOwner(memberId) &&
+            incoming().credentialStatus == existing().credentialStatus &&
+            incoming().memberRole == existing().memberRole &&
+            incoming().credentialCode == existing().credentialCode &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName', 'email', 'phone', 'birthDate', 'baptismDate',
+              'address', 'campusName', 'ministry', 'photoUrl', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(memberId);
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isMasterAdmin() &&
+        isValidId(adminUid) &&
+        isValidAdminUser(incoming()) &&
+        incoming().uid == adminUid &&
+        incoming().createdAt == request.time;
+      allow update: if isMasterAdmin() &&
+        isValidId(adminUid) &&
+        isValidAdminUser(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'roleLabel']);
+      allow delete: if isMasterAdmin() && isValidId(adminUid);
+    }
+  }
+}
