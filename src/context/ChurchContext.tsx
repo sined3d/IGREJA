@@ -326,6 +326,9 @@ export const ChurchProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       setIsRadioBuffering(false);
     };
     const handleError = () => {
+      // A pausa/remoção intencional da fonte também pode disparar 'error' em alguns browsers.
+      // Só mostre erro quando o elemento ainda estiver tentando reproduzir uma fonte ativa.
+      if (audio.paused || !audio.currentSrc) return;
       setIsRadioPlaying(false);
       setIsRadioBuffering(false);
       setRadioError('Não foi possível conectar ao streaming. Verifique a URL configurada pelo administrador.');
@@ -370,7 +373,8 @@ export const ChurchProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
     if (isRadioPlaying || isRadioBuffering) {
       audio.pause();
-      audio.src = '';
+      audio.removeAttribute('src');
+      audio.load();
       setIsRadioPlaying(false);
       setIsRadioBuffering(false);
       setRadioError(null);
@@ -392,9 +396,11 @@ export const ChurchProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const audio = audioRef.current;
     if (!audio) return;
     audio.pause();
-    audio.src = '';
+    audio.removeAttribute('src');
+    audio.load();
     setIsRadioPlaying(false);
     setIsRadioBuffering(false);
+    setRadioError(null);
   };
 
   const setRadioVolume = (v: number) => {
