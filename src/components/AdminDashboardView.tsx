@@ -68,6 +68,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
     loginWithGoogle,
     saveChurchConfig,
     seedInitialContent,
+    importInitialDevotionals,
     saveEvent,
     deleteEvent,
     saveDevotional,
@@ -89,6 +90,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   const [savingConfig, setSavingConfig] = useState(false);
   const [configFeedback, setConfigFeedback] = useState<string | null>(null);
   const [seeding, setSeeding] = useState(false);
+  const [importingDevotionals, setImportingDevotionals] = useState(false);
 
   // Event editor state
   const [editingEventId, setEditingEventId] = useState<string | null>(null);
@@ -991,6 +993,31 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           {/* DEVOTIONALS CRUD */}
           {section === 'devotionals' && (
             <div className="space-y-6">
+              <div className="bg-blue-50 border border-blue-200 rounded-2xl p-5 space-y-2">
+                <h2 className="text-sm font-semibold text-blue-950">Pacote de 30 devocionais bíblicos</h2>
+                <p className="text-xs text-blue-900 leading-relaxed">Conteúdo original preparado com referências bíblicas, reflexão contextual e oração. A importação adiciona somente os documentos que ainda não existem e não substitui seus conteúdos atuais.</p>
+                <button
+                  type="button"
+                  disabled={importingDevotionals}
+                  onClick={async () => {
+                    setImportingDevotionals(true);
+                    setConfigFeedback(null);
+                    try {
+                      const count = await importInitialDevotionals();
+                      setConfigFeedback(count > 0 ? `${count} devocionais bíblicos importados com sucesso.` : 'Os 30 devocionais já existem; nenhum conteúdo foi duplicado.');
+                    } catch (error) {
+                      setConfigFeedback(error instanceof Error ? error.message : 'Não foi possível importar os devocionais.');
+                    } finally {
+                      setImportingDevotionals(false);
+                    }
+                  }}
+                  style={{ backgroundColor: theme.primary }}
+                  className="px-4 py-2.5 rounded-xl text-white text-xs font-medium disabled:opacity-60 min-h-[40px]"
+                >
+                  {importingDevotionals ? 'Importando...' : 'Importar 30 devocionais bíblicos'}
+                </button>
+                {configFeedback && <p className="text-xs text-blue-950" role="status">{configFeedback}</p>}
+              </div>
               <form
                 onSubmit={handleSaveDev}
                 className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4"

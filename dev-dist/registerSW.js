@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/IGREJA/dev-sw.js?dev-sw', { scope: '/IGREJA/', type: 'classic' })

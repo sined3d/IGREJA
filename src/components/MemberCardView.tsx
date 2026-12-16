@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { Check, Copy, CreditCard, QrCode, Save, ShieldCheck, UserCheck } from 'lucide-react';
+import { Check, Copy, CreditCard, ImagePlus, QrCode, Save, ShieldCheck, UserCheck } from 'lucide-react';
 import { useChurch } from '../context/ChurchContext';
 import { BLUEPRINT_LIMITS } from '../types/church';
+import { deleteMemberPhoto, getMemberPhotoSignedUrl, isStoredMemberPhoto, uploadMemberPhoto } from '../lib/memberPhotos';
 
 export const MemberCardView: React.FC = () => {
   const {
@@ -28,6 +29,9 @@ export const MemberCardView: React.FC = () => {
   const [ministry, setMinistry] = useState('');
   const [saving, setSaving] = useState(false);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
+  const [selectedPhoto, setSelectedPhoto] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+  const [displayPhotoUrl, setDisplayPhotoUrl] = useState<string | null>(null);
 
   useEffect(() => {
     if (myMemberProfile) {
@@ -44,12 +48,46 @@ export const MemberCardView: React.FC = () => {
     }
   }, [myMemberProfile, user, campuses]);
 
+  useEffect(() => {
+    let cancelled = false;
+    const storedPhoto = myMemberProfile?.photoUrl || '';
+    if (storedPhoto && isStoredMemberPhoto(storedPhoto)) {
+      void getMemberPhotoSignedUrl(storedPhoto)
+        .then((url) => { if (!cancelled) setDisplayPhotoUrl(url); })
+        .catch(() => { if (!cancelled) setDisplayPhotoUrl(user?.photoURL || null); });
+    } else {
+      setDisplayPhotoUrl(storedPhoto || user?.photoURL || null);
+    }
+    return () => { cancelled = true; };
+  }, [myMemberProfile?.photoUrl, user?.photoURL]);
+
+  const handlePhotoSelection = (file?: File) => {
+    if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      setSavedNotice('Escolha uma imagem JPG, PNG ou WEBP.');
+      return;
+    }
+    if (file.size > 12 * 1024 * 1024) {
+      setSavedNotice('A imagem original deve ter no máximo 12 MB.');
+      return;
+    }
+    setSavedNotice(null);
+    setSelectedPhoto(file);
+    setPhotoPreview(URL.createObjectURL(file));
+  };
+
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
     setSavedNotice(null);
     try {
+      let uploadedPhotoPath: string | undefined;
+      if (selectedPhoto && user) {
+        uploadedPhotoPath = await uploadMemberPhoto(selectedPhoto, user.uid);
+      }
+      const previousPhotoPath = myMemberProfile?.photoUrl || '';
       await saveMyMemberProfile({
+        ...(uploadedPhotoPath ? { photoUrl: uploadedPhotoPath } : {}),
         fullName,
         email: user?.email ?? '',
         phone,
@@ -59,7 +97,16 @@ export const MemberCardView: React.FC = () => {
         campusName,
         ministry,
       });
+      if (uploadedPhotoPath && previousPhotoPath && isStoredMemberPhoto(previousPhotoPath)) {
+        try { await deleteMemberPhoto(previousPhotoPath); } catch (cleanupError) { console.warn('A foto anterior não foi removida:', cleanupError); }
+      }
       setSavedNotice('Dados cadastrais atualizados na secretaria da igreja.');
+      setSelectedPhoto(null);
+      if (photoPreview) URL.revokeObjectURL(photoPreview);
+      setPhotoPreview(null);
+      if (uploadedPhotoPath) setDisplayPhotoUrl(await getMemberPhotoSignedUrl(uploadedPhotoPath));
+    } catch (error) {
+      setSavedNotice(error instanceof Error ? error.message : 'Não foi possível salvar o cadastro.');
     } finally {
       setSaving(false);
     }
@@ -146,9 +193,9 @@ export const MemberCardView: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-4">
-                  {myMemberProfile?.photoUrl || user.photoURL ? (
+                  {photoPreview || displayPhotoUrl ? (
                     <img
-                      src={myMemberProfile?.photoUrl || user.photoURL || ''}
+                      src={photoPreview || displayPhotoUrl || ''}
                       alt={myMemberProfile?.fullName || user.displayName || 'Membro'}
                       referrerPolicy="no-referrer"
                       className="w-16 h-16 rounded-xl object-cover border border-white/25 bg-white/10 shrink-0"
@@ -209,6 +256,21 @@ export const MemberCardView: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="sm:col-span-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+                  <div className="w-20 h-20 rounded-xl overflow-hidden bg-white border border-slate-200 flex items-center justify-center shrink-0">
+                    {photoPreview || displayPhotoUrl ? (
+                      <img src={photoPreview || displayPhotoUrl || ''} alt="Pré-visualização da foto do membro" className="w-full h-full object-cover" />
+                    ) : (
+                      <ImagePlus className="w-7 h-7 text-slate-400" />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <label htmlFor="member-photo-upload" className="block text-xs font-semibold text-slate-800 mb-1">Foto da carteirinha</label>
+                    <p className="text-xs text-slate-500 mb-3">Escolha uma foto de rosto. Ela será reduzida automaticamente para economizar espaço.</p>
+                    <input id="member-photo-upload" type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => handlePhotoSelection(e.target.files?.[0])} className="block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-white file:px-3 file:py-2 file:text-xs file:font-medium file:text-slate-700 file:shadow-sm" />
+                    {selectedPhoto && <p className="text-[11px] text-emerald-700 mt-2">Foto selecionada. Clique em salvar para atualizar a carteirinha.</p>}
+                  </div>
+                </div>
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-medium text-slate-700 mb-1.5">
                     Nome completo *

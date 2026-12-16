@@ -12,7 +12,10 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  h1, h2, h3, .font-display {
+  h1,
+  h2,
+  h3,
+  .font-display {
     font-family: var(--font-serif);
   }
 }
@@ -24,7 +27,6 @@
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-
 
 /* Modern visual refresh — warm ivory, deep navy blue and soft glass surfaces */
 :root {
@@ -44,19 +46,23 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(ellipse at 8% 0%, rgba(205, 222, 246, .48), transparent 32rem),
+    radial-gradient(
+      ellipse at 8% 0%,
+      rgba(205, 222, 246, 0.48),
+      transparent 32rem
+    ),
     var(--church-cream);
   color: var(--church-ink);
 }
 
 ::selection {
-  background: rgba(36, 89, 166, .18);
+  background: rgba(36, 89, 166, 0.18);
 }
 
 header.sticky {
-  background: rgba(255, 255, 255, .88) !important;
-  border-color: rgba(218, 228, 241, .85) !important;
-  box-shadow: 0 8px 28px rgba(25, 47, 79, .045);
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(218, 228, 241, 0.85) !important;
+  box-shadow: 0 8px 28px rgba(25, 47, 79, 0.045);
   backdrop-filter: blur(18px);
 }
 
@@ -65,24 +71,27 @@ header.sticky > div {
 }
 
 header.sticky button:first-child {
-  letter-spacing: -.035em;
+  letter-spacing: -0.035em;
   color: var(--church-ink);
 }
 
 main {
-  animation: church-enter .38s ease-out both;
+  animation: church-enter 0.38s ease-out both;
 }
 
 main section,
 main article {
-  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 main section.bg-white,
 main section[class*="border-slate-200"],
 main article[class*="border-slate-200"] {
   border-color: var(--church-line) !important;
-  box-shadow: 0 10px 35px rgba(25, 47, 79, .045);
+  box-shadow: 0 10px 35px rgba(25, 47, 79, 0.045);
 }
 
 main section.rounded-2xl {
@@ -90,17 +99,21 @@ main section.rounded-2xl {
 }
 
 main button {
-  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, opacity .18s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease,
+    opacity 0.18s ease;
 }
 
 main button:active,
 header button:active {
-  transform: scale(.985);
+  transform: scale(0.985);
 }
 
 main button[class*="rounded-xl"][class*="text-white"],
 header button[class*="text-white"] {
-  box-shadow: 0 7px 18px rgba(36, 89, 166, .16);
+  box-shadow: 0 7px 18px rgba(36, 89, 166, 0.16);
 }
 
 main button[class*="border-slate-200"]:hover {
@@ -108,39 +121,50 @@ main button[class*="border-slate-200"]:hover {
 }
 
 footer {
-  background: rgba(255,255,255,.82) !important;
+  background: rgba(255, 255, 255, 0.82) !important;
   border-color: var(--church-line) !important;
 }
 
 nav[aria-label="Navegação principal"] {
-  background: rgba(255,255,255,.94) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
   border-color: var(--church-line) !important;
-  box-shadow: 0 -8px 28px rgba(25,47,79,.06);
+  box-shadow: 0 -8px 28px rgba(25, 47, 79, 0.06);
   backdrop-filter: blur(18px);
 }
 
-input, textarea, select {
-  border-radius: .85rem;
+input,
+textarea,
+select {
+  border-radius: 0.85rem;
 }
 
-input:focus, textarea:focus, select:focus {
-  outline: 2px solid rgba(36,89,166,.18);
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid rgba(36, 89, 166, 0.18);
   outline-offset: 1px;
 }
 
 @keyframes church-enter {
-  from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 /* Sined 3D / Igreja — Premium navy-blue refresh */
 :root {
@@ -150,83 +174,149 @@ input:focus, textarea:focus, select:focus {
   --church-cream: #f3f6fb;
   --church-line: #dbe5f3;
 }
-html, body { background: #f3f6fb !important; color: #0b1830; }
+html,
+body {
+  background: #f3f6fb !important;
+  color: #0b1830;
+}
 body {
   background:
-    radial-gradient(ellipse at 10% -5%, rgba(77,132,211,.20), transparent 34rem),
-    radial-gradient(ellipse at 92% 18%, rgba(20,59,119,.08), transparent 28rem),
+    radial-gradient(
+      ellipse at 10% -5%,
+      rgba(77, 132, 211, 0.2),
+      transparent 34rem
+    ),
+    radial-gradient(
+      ellipse at 92% 18%,
+      rgba(20, 59, 119, 0.08),
+      transparent 28rem
+    ),
     #f3f6fb !important;
 }
 header.sticky {
-  background: linear-gradient(115deg, #0b1830 0%, #12366f 72%, #1e56a8 100%) !important;
-  border-bottom: 1px solid rgba(255,255,255,.12) !important;
-  box-shadow: 0 12px 34px rgba(7,22,48,.22) !important;
+  background: linear-gradient(
+    115deg,
+    #0b1830 0%,
+    #12366f 72%,
+    #1e56a8 100%
+  ) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 12px 34px rgba(7, 22, 48, 0.22) !important;
   color: #fff !important;
 }
-header.sticky button:first-child { color: #fff !important; font-weight: 800 !important; }
-header.sticky nav { color: rgba(255,255,255,.78) !important; }
-header.sticky nav button { color: rgba(255,255,255,.78) !important; }
-header.sticky nav button:hover,
-header.sticky nav button.text-slate-900 { color: #fff !important; }
-header.sticky nav button.text-slate-900 { text-decoration-color: #8fc2ff !important; }
-header.sticky button[style*="background-color"] {
-  background: #fff !important; color: #12366f !important;
-  box-shadow: 0 6px 20px rgba(0,0,0,.18) !important; font-weight: 800 !important;
+header.sticky button:first-child {
+  color: #fff !important;
+  font-weight: 800 !important;
 }
-main { padding-top: 2rem !important; padding-bottom: 3rem !important; }
+header.sticky nav {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+header.sticky nav button {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+header.sticky nav button:hover,
+header.sticky nav button.text-slate-900 {
+  color: #fff !important;
+}
+header.sticky nav button.text-slate-900 {
+  text-decoration-color: #8fc2ff !important;
+}
+header.sticky button[style*="background-color"] {
+  background: #fff !important;
+  color: #12366f !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18) !important;
+  font-weight: 800 !important;
+}
+main {
+  padding-top: 2rem !important;
+  padding-bottom: 3rem !important;
+}
 main > div > section:first-child {
-  border: 1px solid rgba(193,211,237,.85) !important;
+  border: 1px solid rgba(193, 211, 237, 0.85) !important;
   border-radius: 1.8rem !important;
   overflow: hidden !important;
-  box-shadow: 0 24px 70px rgba(11,35,75,.14) !important;
+  box-shadow: 0 24px 70px rgba(11, 35, 75, 0.14) !important;
   background: #0d2145 !important;
 }
 main > div > section:first-child > div > div:first-child {
-  background: linear-gradient(145deg,#0b1830 0%,#12366f 58%,#1e56a8 100%) !important;
+  background: linear-gradient(
+    145deg,
+    #0b1830 0%,
+    #12366f 58%,
+    #1e56a8 100%
+  ) !important;
   color: #fff !important;
 }
-main > div > section:first-child h1 { color: #fff !important; letter-spacing: -.045em !important; }
+main > div > section:first-child h1 {
+  color: #fff !important;
+  letter-spacing: -0.045em !important;
+}
 main > div > section:first-child p,
-main > div > section:first-child span { color: rgba(239,246,255,.82) !important; }
+main > div > section:first-child span {
+  color: rgba(239, 246, 255, 0.82) !important;
+}
 main > div > section:first-child button {
-  border-radius: .9rem !important; font-weight: 750 !important;
-  box-shadow: 0 9px 24px rgba(0,0,0,.16) !important;
+  border-radius: 0.9rem !important;
+  font-weight: 750 !important;
+  box-shadow: 0 9px 24px rgba(0, 0, 0, 0.16) !important;
 }
 main > div > section:first-child button[style*="background-color"] {
-  background: #fff !important; color: #12366f !important;
+  background: #fff !important;
+  color: #12366f !important;
 }
 main > div > section:first-child button:not([style*="background-color"]) {
-  background: rgba(255,255,255,.10) !important;
-  color: #fff !important; border: 1px solid rgba(255,255,255,.28) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
 }
-main > div > section:first-child > div > div:last-child img { filter: saturate(1.08); }
+main > div > section:first-child > div > div:last-child img {
+  filter: saturate(1.08);
+}
 main > div > section:nth-child(2) > *,
 main > div > section:nth-child(3) > *,
 main > div > section:nth-child(4) > * {
   border: 1px solid #dce6f4 !important;
   border-radius: 1.35rem !important;
-  box-shadow: 0 12px 32px rgba(15,42,82,.07) !important;
-  transition: transform .2s ease, box-shadow .2s ease !important;
+  box-shadow: 0 12px 32px rgba(15, 42, 82, 0.07) !important;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease !important;
 }
 main > div > section:nth-child(2) > *:hover,
 main > div > section:nth-child(3) > *:hover {
   transform: translateY(-3px) !important;
-  box-shadow: 0 18px 40px rgba(15,42,82,.12) !important;
+  box-shadow: 0 18px 40px rgba(15, 42, 82, 0.12) !important;
 }
-main section h2 { color: #102b56 !important; }
-main button[class*="text-white"] { box-shadow: 0 8px 22px rgba(30,86,168,.25) !important; }
-footer { background: #0b1830 !important; color: #dbeafe !important; border-color: #203b65 !important; }
-footer span, footer button { color: #dbeafe !important; }
+main section h2 {
+  color: #102b56 !important;
+}
+main button[class*="text-white"] {
+  box-shadow: 0 8px 22px rgba(30, 86, 168, 0.25) !important;
+}
+footer {
+  background: #0b1830 !important;
+  color: #dbeafe !important;
+  border-color: #203b65 !important;
+}
+footer span,
+footer button {
+  color: #dbeafe !important;
+}
 nav[aria-label="Navegação principal"] {
-  background: rgba(11,24,48,.96) !important;
+  background: rgba(11, 24, 48, 0.96) !important;
   border-color: #203b65 !important;
 }
 @media (max-width: 767px) {
-  header.sticky > div { min-height: 62px !important; }
-  main > div > section:first-child { border-radius: 1.25rem !important; }
-  main > div > section:first-child h1 { font-size: clamp(2rem,9vw,3rem) !important; }
+  header.sticky > div {
+    min-height: 62px !important;
+  }
+  main > div > section:first-child {
+    border-radius: 1.25rem !important;
+  }
+  main > div > section:first-child h1 {
+    font-size: clamp(2rem, 9vw, 3rem) !important;
+  }
 }
-
 
 /* Contrast and radio-cover fixes */
 main > div > section:first-child button[style*="background-color"] {
@@ -244,21 +334,26 @@ main > div > section:first-child button[style*="background-color"] {
 }
 
 /* Identidade visual compartilhada das páginas internas */
-.church-page { color: #102443; }
+.church-page {
+  color: #102443;
+}
 .church-page > div:first-child:not(.grid) {
   border-color: #d5e2f3 !important;
 }
 .church-page h1 {
   color: #102b56 !important;
-  letter-spacing: -.035em;
+  letter-spacing: -0.035em;
   font-weight: 700 !important;
 }
-.church-page h2, .church-page h3 { color: #12366f; }
+.church-page h2,
+.church-page h3 {
+  color: #12366f;
+}
 .church-page p.text-xs.font-medium.text-slate-500,
 .church-page > div:first-child p {
   color: #42648f !important;
   font-weight: 750 !important;
-  letter-spacing: .055em;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
 }
 .church-page section,
@@ -266,38 +361,171 @@ main > div > section:first-child button[style*="background-color"] {
 .church-page .bg-white.border,
 .church-page button.border-slate-200 {
   border-color: #d9e5f4 !important;
-  box-shadow: 0 10px 28px rgba(12, 42, 85, .065);
+  box-shadow: 0 10px 28px rgba(12, 42, 85, 0.065);
 }
 .church-page section.rounded-2xl,
-.church-page article.rounded-2xl { border-radius: 1.35rem !important; }
-.church-page input, .church-page textarea, .church-page select {
+.church-page article.rounded-2xl {
+  border-radius: 1.35rem !important;
+}
+.church-page input,
+.church-page textarea,
+.church-page select {
   border-color: #cbd9ec !important;
   background-color: #fff !important;
   color: #142b4b !important;
 }
-.church-page input:focus, .church-page textarea:focus, .church-page select:focus {
-  outline: 3px solid rgba(30, 86, 168, .16) !important;
+.church-page input:focus,
+.church-page textarea:focus,
+.church-page select:focus {
+  outline: 3px solid rgba(30, 86, 168, 0.16) !important;
   border-color: #3976c5 !important;
 }
 .church-page button[class*="text-white"] {
   font-weight: 750 !important;
-  box-shadow: 0 7px 18px rgba(30, 86, 168, .18);
+  box-shadow: 0 7px 18px rgba(30, 86, 168, 0.18);
 }
-.church-page .bg-slate-50 { background-color: #f1f6fd !important; }
-.church-page .border-b { border-color: #d5e2f3 !important; }
-.church-admin > div:first-child { padding-bottom: 1.25rem; }
-.church-admin nav button, .church-admin [role="tab"] { border-radius: .8rem; }
+.church-page .bg-slate-50 {
+  background-color: #f1f6fd !important;
+}
+.church-page .border-b {
+  border-color: #d5e2f3 !important;
+}
+.church-admin > div:first-child {
+  padding-bottom: 1.25rem;
+}
+.church-admin nav button,
+.church-admin [role="tab"] {
+  border-radius: 0.8rem;
+}
 footer .install-compact {
   background: #fff !important;
   color: #12366f !important;
   border: 2px solid #8bb8f0 !important;
   font-weight: 850 !important;
   text-shadow: none !important;
-  box-shadow: 0 4px 14px rgba(0,0,0,.22) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22) !important;
 }
-footer .install-compact span, footer .install-compact svg {
+footer .install-compact span,
+footer .install-compact svg {
   color: #12366f !important;
   stroke: #12366f !important;
   opacity: 1 !important;
 }
-footer .install-compact:hover { background: #eaf3ff !important; }
+footer .install-compact:hover {
+  background: #eaf3ff !important;
+}
+/* =========================================
+   MODO ESCURO — Templo Evangélico
+   ========================================= */
+
+html.dark {
+  color-scheme: dark;
+  background: #0b1220 !important;
+  --church-ink: #e5edf8;
+  --church-cream: #0b1220;
+  --church-line: #26364d;
+}
+
+html.dark body {
+  background: #0b1220 !important;
+  color: #e5edf8 !important;
+}
+
+/* Fundos dos cartões e áreas de conteúdo */
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-slate-50,
+html.dark .bg-\[\#FAF9F6\] {
+  background-color: #152238 !important;
+}
+
+/* Textos */
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #e2eaf5 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #a6b5c9 !important;
+}
+
+/* Bordas */
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark .border-b,
+html.dark .border-t {
+  border-color: #30435e !important;
+}
+
+/* Cartões e seções */
+html.dark main section,
+html.dark main article,
+html.dark .church-page section,
+html.dark .church-page article,
+html.dark .church-page .bg-white.border {
+  background-color: #152238;
+  border-color: #30435e !important;
+  color: #e2eaf5 !important;
+}
+
+/* Títulos das páginas internas */
+html.dark .church-page,
+html.dark .church-page h1,
+html.dark .church-page h2,
+html.dark .church-page h3,
+html.dark main section h2 {
+  color: #e5edf8 !important;
+}
+
+/* Campos de formulário */
+html.dark input,
+html.dark textarea,
+html.dark select,
+html.dark .church-page input,
+html.dark .church-page textarea,
+html.dark .church-page select {
+  background-color: #0e192b !important;
+  color: #f1f5f9 !important;
+  border-color: #405573 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Cabeçalho, rodapé e navegação */
+html.dark header.sticky {
+  background: linear-gradient(
+    115deg,
+    #080f1d 0%,
+    #102849 72%,
+    #174580 100%
+  ) !important;
+  border-color: #30435e !important;
+}
+
+html.dark footer {
+  background: #0e192b !important;
+  border-color: #30435e !important;
+}
+
+html.dark nav[aria-label="Navegação principal"] {
+  background: rgba(14, 25, 43, 0.97) !important;
+  border-color: #30435e !important;
+}
+
+/* Elementos auxiliares */
+html.dark .shadow-lg,
+html.dark .shadow-xl,
+html.dark .shadow-md {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.dark hr {
+  border-color: #30435e !important;
+}

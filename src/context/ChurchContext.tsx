@@ -73,6 +73,7 @@ interface ChurchContextValue {
   refreshAllData: () => Promise<void>;
   saveChurchConfig: (next: ChurchConfig) => Promise<void>;
   seedInitialContent: () => Promise<void>;
+  importInitialDevotionals: () => Promise<number>;
   saveEvent: (event: Omit<ChurchEvent, 'createdAt' | 'updatedAt'>, isNew: boolean) => Promise<void>;
   deleteEvent: (id: string) => Promise<void>;
   saveDevotional: (dev: Omit<Devotional, 'createdAt' | 'updatedAt'>, isNew: boolean) => Promise<void>;
@@ -528,6 +529,32 @@ export const ChurchProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     }
   };
 
+  const importInitialDevotionals = async (): Promise<number> => {
+    if (!isAdmin) throw new Error('Somente administradores podem importar devocionais.');
+    try {
+      const existingSnap = await getDocs(collection(db, 'devotionals'));
+      const existingIds = new Set(existingSnap.docs.map((item) => item.id));
+      const missing = INITIAL_DEVOTIONALS.filter((item) => !existingIds.has(item.id));
+      if (missing.length === 0) return 0;
+
+      const batch = writeBatch(db);
+      for (const devotional of missing) {
+        const { id, ...data } = devotional;
+        batch.set(doc(db, 'devotionals', id), {
+          ...data,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+      }
+      await batch.commit();
+      await loadCollections();
+      return missing.length;
+    } catch (error) {
+      handleFirestoreError(error, OperationType.CREATE, 'devotionals');
+      throw error;
+    }
+  };
+
   const saveDevotional = async (dev: Omit<Devotional, 'createdAt' | 'updatedAt'>, isNew: boolean) => {
     const id = isNew ? sanitizeId(`${dev.title}-${Date.now().toString(36)}`) : dev.id;
     const payload = {
@@ -764,6 +791,7 @@ export const ChurchProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         refreshAllData: loadCollections,
         saveChurchConfig,
         seedInitialContent,
+        importInitialDevotionals,
         saveEvent,
         deleteEvent,
         saveDevotional,

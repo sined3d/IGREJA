@@ -252,6 +252,6 @@ export const DEFAULT_CHURCH_CONFIG: ChurchConfig = {
 
 export const INITIAL_EVENTS: Omit<ChurchEvent, 'createdAt' | 'updatedAt'>[] = [];
 
-export const INITIAL_DEVOTIONALS: Omit<Devotional, 'createdAt' | 'updatedAt'>[] = [];
+export { INITIAL_DEVOTIONALS } from '../data/initialDevotionals';
 
 export const INITIAL_CAMPUSES: Omit<Campus, 'createdAt' | 'updatedAt'>[] = [];
